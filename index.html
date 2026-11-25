@@ -53,7 +53,8 @@
     <select id="range">
         <option value="fm">前期中間 (英表単語_FM No.481-580)</option>
         <option value="ff">前期期末 (英表単語_FF No.601-700)</option>
-        <option value="all" selected>全範囲 (No.481-700)</option>
+        <option value="kh">後期中間 (英表単語_後期中間 No.701-800)</option>
+        <option value="all" selected>全範囲 (No.481-800)</option>
     </select>
 
     <p>出題形式を選択してください</p>
@@ -256,7 +257,7 @@
         { id: 643, en: "task", ja: "任務、業務、仕事", context: "complete a task" },
         { id: 644, en: "complex", ja: "複合施設、集合住宅、複雑な", context: "build a housing complex" },
         { id: 645, en: "delighted", ja: "とても喜んでいる", context: "I am delighted to meet you." },
-        { id: 646, en: "guided", ja: "ガイド付きの", context: "task a guided tour" },
+        { id: 646, en: "guided", ja: "ガイド付きの", context: "take a guided tour" }, // task -> take に修正
         { id: 647, en: "properly", ja: "ちゃんと、適切に", context: "My computer is not working properly." },
         { id: 648, en: "scale", ja: "規模、尺度、ハカリ", context: "a large-scale project" },
         { id: 649, en: "signature", ja: "署名、特徴的な", context: "I need your signature on the form." },
@@ -280,13 +281,13 @@
         { id: 667, en: "appeal", ja: "魅力がある、アピールする、魅力、アピール", context: "The book appeals to children." },
         { id: 668, en: "chemical", ja: "化学物質、化学品、化学の", context: "handle chemicals" },
         { id: 669, en: "concerning", ja: "～に関する", context: "I have some questions concerning the interview." },
-        { id: 670, en: "decrease", ja: "減る、減らす、現象、低下", context: "The number of tourists decreased last year." },
+        { id: 670, en: "decrease", ja: "減る、減らす、減少、低下", context: "The number of tourists decreased last year." }, // 現象 -> 減少 に修正
         { id: 671, en: "sometime", ja: "いつか", context: "I’ll take a vacation sometime in August." },
         { id: 672, en: "various", ja: "さまざまな", context: "The product is available in various colors." },
         { id: 673, en: "venue", ja: "会場", context: "a concert venue" },
         { id: 674, en: "anniversary", ja: "～周年、記念日", context: "celebrate the 10th anniversary" },
         { id: 675, en: "associate", ja: "仲間、アシスタント、準、副、関連付ける", context: "He is my business associate." },
-        { id: 676, en: "automatically", ja: "自動的に", context: "The doors look automatically." },
+        { id: 676, en: "automatically", ja: "自動的に", context: "The doors lock automatically." }, // look -> lock に修正
         { id: 677, en: "confident", ja: "確信している、自信がある", context: "We are confident that we will win." },
         { id: 678, en: "outstanding", ja: "抜きんでた、未払いの", context: "outstanding customer service" },
         { id: 679, en: "overall", ja: "全体の、全体として", context: "the overall cost of a project" },
@@ -313,8 +314,112 @@
         { id: 700, en: "athletic", ja: "運動の、運動が得意な、アスリートの", context: "athletic footwear" }
     ];
 
+    // --- 後期中間 (英表単語_後期中間, No.701-800) ---
+    const khWords = [
+        { id: 701, en: "forecast", ja: "予想、予測、予想する", context: "check the weather forecast" },
+        { id: 702, en: "generous", ja: "寛大な、気前の良い", context: "Thank you for your generous support." },
+        { id: 703, en: "involve", ja: "関わった、関与させる", context: "He is involved with the project." },
+        { id: 704, en: "shortly", ja: "じきに、間もなく", context: "She will be here shortly." },
+        { id: 705, en: "economic", ja: "経済の、経済上の", context: "economic development" },
+        { id: 706, en: "novel", ja: "小説", context: "read a popular novel" },
+        { id: 707, en: "accurate", ja: "正確な", context: "obtain accurate information" },
+        { id: 708, en: "combine", ja: "一つにまとめる、組み合わせる、併用する", context: "It cannot be combined with another coupon." },
+        { id: 709, en: "finding", ja: "(研究・調査の)結果、わかったこと", context: "the latest research findings" },
+        { id: 710, en: "hesitate", ja: "ためらう", context: "Please do not hesitate to contact me." },
+        { id: 711, en: "situation", ja: "状況", context: "I explained the situation to them." },
+        { id: 712, en: "recognition", ja: "認知、認識、称賛", context: "gain international recognition" },
+        { id: 713, en: "diner", ja: "食事客", context: "Diners are ordering food at a restaurant." },
+        { id: 714, en: "institution", ja: "機関、団体、しきたり", context: "work at a financial institution" },
+        { id: 715, en: "neighborhood", ja: "(市や町の特定の)地域、近所", context: "He lives in this neighborhood." },
+        { id: 716, en: "represent", ja: "代表を務める、相当する、表す", context: "Mr. Kato represents the company." },
+        { id: 717, en: "saving", ja: "値引き、貯蓄、節約", context: "cost savings" },
+        { id: 718, en: "monitor", ja: "監視する、(コンピューターの)モニター", context: "monitor a situation" },
+        { id: 719, en: "locate", ja: "見つける", context: "She cannot locate a store." },
+        { id: 720, en: "proceed", ja: "進む、進める", context: "proceed with a plan" },
+        { id: 721, en: "regularly", ja: "定期的に、頻繁に", context: "exercise regularly" },
+        { id: 722, en: "secure", ja: "しっかり固定する、確保する、安全な", context: "A bicycle is secured to a post." },
+        { id: 723, en: "via", ja: "～経由で、(～という手段)によって", context: "send information via e-mail" },
+        { id: 724, en: "crop", ja: "作物、収穫量", context: "rice crop" },
+        { id: 725, en: "deserve", ja: "値する", context: "The proposal deserves consideration." },
+        { id: 726, en: "identify", ja: "特定する", context: "identify a cause" },
+        { id: 727, en: "impact", ja: "影響", context: "environmental impact" },
+        { id: 728, en: "loss", ja: "損失、喪失、紛失", context: "500 job losses" },
+        { id: 729, en: "regret", ja: "残念に思う、後悔する、後悔", context: "We regret the error." },
+        { id: 730, en: "social", ja: "社交の、交流の、社会の", context: "a social event" },
+        { id: 731, en: "treat", ja: "扱う、対応する、治療する", context: "treat customers well" },
+        { id: 732, en: "amazing", ja: "驚くべき、驚くほど素晴らしい、すごい", context: "That’s amazing." },
+        { id: 733, en: "capacity", ja: "収容能力、能力、役割", context: "increase the capacity of a theater" },
+        { id: 734, en: "draft", ja: "原稿、ドラフト、たたき台", context: "submit a draft" },
+        { id: 735, en: "household", ja: "家庭用の、家庭", context: "household equipment" },
+        { id: 736, en: "outline", ja: "概要を説明する、概要", context: "outline a proposal" },
+        { id: 737, en: "academic", ja: "学問の、(大学)教育の", context: "academic year" },
+        { id: 738, en: "afford", ja: "～する(お金や時間の)余裕がある", context: "We can afford to do so." },
+        { id: 739, en: "aircraft", ja: "航空機", context: "An aircraft is taking off." },
+        { id: 740, en: "extremely", ja: "極めて、非常に", context: "extremely important" },
+        { id: 741, en: "mostly", ja: "主に、ほとんど、たいてい", context: "The students here are mostly Japanese." },
+        { id: 742, en: "permanent", ja: "常設の、常雇用の、永久の", context: "find a permanent position" },
+        { id: 743, en: "reflect", ja: "反映する、(像が)映る", context: "reflect customer demand" },
+        { id: 744, en: "structure", ja: "構造、建造物", context: "a wooden structure" },
+        { id: 745, en: "surface", ja: "表面", context: "road surface" },
+        { id: 746, en: "acquire", ja: "買収する、得る、獲得する", context: "acquire knowledge" },
+        { id: 747, en: "cooperation", ja: "協力", context: "Thanks for your cooperation." },
+        { id: 748, en: "enable", ja: "可能にする", context: "enable customers to pay online" },
+        { id: 749, en: "factor", ja: "要因、要素", context: "an important factor" },
+        { id: 750, en: "priority", ja: "優先順位、優先事項", context: "Customer service is our priority." },
+        { id: 751, en: "recall", ja: "回収する、思い出す、回収", context: "recall a product" },
+        { id: 752, en: "remark", ja: "(スピーチでの)言葉、コメント、意見、コメントする", context: "I will make the opening remarks." },
+        { id: 753, en: "failure", ja: "失敗、不具合", context: "the difference between success and failure" },
+        { id: 754, en: "income", ja: "収入", context: "increase income" },
+        { id: 755, en: "loyal", ja: "忠実な", context: "Thank you for being a loyal customer." },
+        { id: 756, en: "setting", ja: "環境、設定", context: "a busy office setting" },
+        { id: 757, en: "analyze", ja: "分析する", context: "analyze results" },
+        { id: 758, en: "ancient", ja: "古代の", context: "ancient Egypt" },
+        { id: 759, en: "calculate", ja: "計算する", context: "calculate a cost" },
+        { id: 760, en: "mechanical", ja: "機械の", context: "due to a mechanical problem" },
+        { id: 761, en: "popularity", ja: "人気", context: "a rise in popularity" },
+        { id: 762, en: "promising", ja: "有望な", context: "a promising young actor" },
+        { id: 763, en: "restore", ja: "復旧させる、取り戻す、修復する", context: "restore a building" },
+        { id: 764, en: "appoint", ja: "指名する、任命する", context: "She has been appointed vice president." },
+        { id: 765, en: "connection", ja: "接続、つながり、関連、乗り継ぎ", context: "a wireless Internet connection" },
+        { id: 766, en: "labor", ja: "労働、労働者", context: "reduce labor costs" },
+        { id: 767, en: "relationship", ja: "関係", context: "build a relationship" },
+        { id: 768, en: "sufficient", ja: "十分な", context: "sufficient information" },
+        { id: 769, en: "surround", ja: "取り囲む、取り巻く", context: "The building is surrounded by trees." },
+        { id: 770, en: "weekday", ja: "平日", context: "weekday shifts" },
+        { id: 771, en: "commission", ja: "委員会、歩合、委託する、委任する", context: "set up a commission" },
+        { id: 772, en: "committed", ja: "熱心に取り組む、献身的な", context: "We are committed to providing quality products." },
+        { id: 773, en: "enjoyable", ja: "楽しい", context: "an enjoyable experience" },
+        { id: 774, en: "relatively", ja: "比較的、他と比べて", context: "a relatively new company" },
+        { id: 775, en: "resource", ja: "資源", context: "We have very limited resources." },
+        { id: 776, en: "alike", ja: "同様に、よく似た", context: "young and old alike" },
+        { id: 777, en: "attempt", ja: "試みる、試み", context: "Tex attempted to climb Mt. Everest." },
+        { id: 778, en: "function", ja: "機能、機能する", context: "the main function" },
+        { id: 779, en: "reward", ja: "報いる、ほうびを与える、報酬、ほうび", context: "reward employees with a bonus" },
+        { id: 780, en: "steady", ja: "着実な、安定した", context: "Our sales have remained steady." },
+        { id: 781, en: "absolutely", ja: "完全に、間違いなく、もちろん", context: "absolutely necessary" },
+        { id: 782, en: "atmosphere", ja: "雰囲気", context: "a casual atmosphere" },
+        { id: 783, en: "comparison", ja: "比較", context: "a comparison of new products" },
+        { id: 784, en: "component", ja: "部品", context: "make electronic components" },
+        { id: 785, en: "contrast", ja: "対照、はっきりした違い、対照的である", context: "in contrast to the previous year" },
+        { id: 786, en: "enthusiastic", ja: "熱心な、関心が高い、乗り気である", context: "I am enthusiastic about the opportunity." },
+        { id: 787, en: "laundry", ja: "洗濯(物)", context: "The hotel offers a laundry service." },
+        { id: 788, en: "occasionally", ja: "時々、たまに", context: "I see Mr. Kato occasionally." },
+        { id: 789, en: "preserve", ja: "保護する、保存する、保護区", context: "preserve a building" },
+        { id: 790, en: "retain", ja: "保持する、維持する、保管する", context: "retain employees" },
+        { id: 791, en: "scholarship", ja: "奨学金", context: "receive a scholarship" },
+        { id: 792, en: "ease", ja: "容易さ、たやすさ、やわらげる、容易にする", context: "low price and ease of use" },
+        { id: 793, en: "elect", ja: "選出する", context: "elect a leader" },
+        { id: 794, en: "import", ja: "輸入する、輸入、輸入品", context: "import items from China" },
+        { id: 795, en: "informal", ja: "非公式の、カジュアルな", context: "an informal discussion" },
+        { id: 796, en: "population", ja: "人口", context: "The city has a large population." }, // 不要なタブを整形
+        { id: 797, en: "profession", ja: "専門的職業", context: "What is Mr. Kato’s profession?" },
+        { id: 798, en: "relief", ja: "安心感、(苦痛・悩み等の)緩和", context: "It was a great relief." },
+        { id: 799, en: "slightly", ja: "わずかに、少し", context: "The temperature has risen slightly." },
+        { id: 800, en: "conflict", ja: "衝突、対立", context: "avoid a scheduling conflict" }
+    ];
+
     let currentQuestions = [];
-    let baseWordList = []; // 出題範囲に基づくベースリスト
+    let baseWordList = [];
     let currentIndex = 0;
     let results = [];
     let selectedMode = 'mix';
@@ -331,8 +436,10 @@
             baseWordList = [...fmWords];
         } else if (selectedRange === 'ff') {
             baseWordList = [...ffWords];
+        } else if (selectedRange === 'kh') {
+            baseWordList = [...khWords];
         } else {
-            baseWordList = [...fmWords, ...ffWords];
+            baseWordList = [...fmWords, ...ffWords, ...khWords];
         }
 
         selectedMode = document.getElementById('mode').value;
@@ -495,14 +602,12 @@
         }
 
         if (currentResult.type.includes('書き')) {
-            // 書き(入力)、書き(簡単) の場合
             details.innerHTML = `
                 <div><strong>意味:</strong> ${currentResult.question}</div>
                 <div style="margin-top:10px;"><strong>あなたの解答:</strong> ${currentResult.userAnswer || '(未入力)'}</div>
                 ${!currentResult.isCorrect ? `<div style="margin-top:10px; color:#27ae60;"><strong>正しい英単語:</strong> ${currentResult.correct}</div>` : ''}
             `;
         } else {
-            // 読み の場合
             details.innerHTML = `
                 <div><strong>英単語:</strong> ${currentResult.question}</div>
                 <div style="margin-top:10px;"><strong>あなたの解答:</strong> ${currentResult.userAnswer}</div>
